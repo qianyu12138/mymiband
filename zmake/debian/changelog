@@ -1,0 +1,54 @@
+zmake (1.9.2-1) bookworm trixie jammy mantic noble; urgency=medium
+
+  * Add ZAB patcher
+  * Minor bugfixes
+
+ -- MelianMiko <support@mmk.pw>  Fri, 17 May 2024 21:16:10 +0700
+
+zmake (1.9.1-2) bookworm jammy kinetic lunar; urgency=medium
+
+  * Support of utf8bom, utf16 app.json encoding
+  * Add .gitignore to build/dist folders for compat with `zeus dev`
+  * New: overrides feature, describe list of overriden files in "zmake.json"
+  * Fix: default output extension is now BIN
+
+ -- MelianMiko <support@mmk.pw>  Sun, 02 Jul 2023 17:47:08 +0700
+
+zmake (1.9-1) bookworm jammy kinetic lunar; urgency=medium
+
+  * Fix image encoding for some devices
+  * BREAKING CHANGE: `swap_red_and_blue` config option isn't actual anymore
+    Now, it's combined with some other options to `encode_mode` option. Please,
+    after installing update configure them with table from README.md
+
+ -- MelianMiko <melianmiko@gmail.com>  Sun, 04 Jun 2023 17:01:07 +0700
+
+zmake (1.8.2-1) bookworm jammy kinetic lunar; urgency=medium
+
+  * Some minor fixes
+
+ -- MelianMiko <melianmiko@gmail.com>  Thu, 01 Jun 2023 17:12:25 +0700
+
+zmake (1.8.1-1) bookworm jammy kinetic lunar; urgency=medium
+  
+  * New: option to run custom script after build
+  * Fix: config files read order
+
+ -- MelianMiko <melianmiko@gmail.com>  Mon, 08 May 2023 16:12:38 +0700
+
+zmake (1.8-1) bookworm jammy kinetic lunar; urgency=medium
+
+  * New: zeus-cli compat features (experimental)
+  * New: auto-rgba mode
+  * Fix: macOS: esbuild path resolve
+  * Fix: macOS: Hand on build finish
+  * Misc: ability to load config from user-profile dir
+  * Misc: macOS: add ability to build with PySide6 instead of PySide2
+
+ -- MelianMiko <melianmiko@gmail.com>  Wed, 03 May 2023 19:13:20 +0700
+
+zmake (1.7-1) bookworm jammy kinetic lunar; urgency=medium
+
+  * First debian build
+
+ -- MelianMiko <melianmiko@gmail.com>  Sat, 15 Apr 2023 23:06:56 +0700
