@@ -1,30 +1,5 @@
 const ROOT = 'images/'
-// The dial spans -20..40°C. Outside values retain their actual reading,
-// while the colour saturates at the cold/warm endpoint.
-const TEMPERATURE_STOPS = [
-  [-20, 0x4099ff], [-10, 0x56b8ef], [0, 0x72c8dd], [10, 0xa7d1b6],
-  [20, 0xe3c174], [30, 0xf89a54], [40, 0xff6949]
-]
-
-function temperatureColor(value) {
-  if (typeof value !== 'number' || !isFinite(value)) return 0x9aa7b5
-  if (value <= -20) return TEMPERATURE_STOPS[0][1]
-  for (let i = 1; i < TEMPERATURE_STOPS.length; i++) {
-    const low = TEMPERATURE_STOPS[i - 1]
-    const high = TEMPERATURE_STOPS[i]
-    if (value <= high[0]) {
-      const fraction = (value - low[0]) / (high[0] - low[0])
-      let color = 0
-      for (const shift of [16, 8, 0]) {
-        const a = (low[1] >> shift) & 255
-        const b = (high[1] >> shift) & 255
-        color += Math.round(a + (b - a) * fraction) * Math.pow(2, shift)
-      }
-      return color
-    }
-  }
-  return TEMPERATURE_STOPS[TEMPERATURE_STOPS.length - 1][1]
-}
+const INK = 0xeef1f4
 
 WatchFace({
   onInit() {
@@ -33,14 +8,6 @@ WatchFace({
     this.ticks = 0
     this.timerId = undefined
     this.image(0, 0, 192, 490, 'background.png')
-    for (let i = 0; i < 30; i++) {
-      hmUI.createWidget(hmUI.widget.ARC_PROGRESS, {
-        center_x: 96, center_y: 448, radius: 49,
-        start_angle: 181 + i * 6, end_angle: 185 + i * 6,
-        line_width: 4, color: temperatureColor(-20 + (i + 0.5) * 2),
-        level: 100, show_level: hmUI.show_level.ONLY_NORMAL
-      })
-    }
     this.batteryArc = this.image(0, 0, 192, 82, 'battery_arc_0.png')
     this.image(99, 40, 54, 32, 'battery_label.png')
     this.batteryText = this.row(58, 40, 3, 'battery', 13, 32)
@@ -53,20 +20,13 @@ WatchFace({
     this.seconds = this.row(80, 232, 2, 'second', 16, 38)
     this.distance = this.row(19, 320, 5, 'metric', 14, 32)
     this.steps = this.row(108, 320, 5, 'metric_small', 12, 32)
-    this.low = this.temperatureLabel(18)
-    this.high = this.temperatureLabel(87)
-    this.temperatureRange = []
-    for (let i = 0; i < 31; i++) {
-      this.temperatureRange.push(hmUI.createWidget(hmUI.widget.FILL_RECT, {
-        x: 52 + i, y: 371, w: 1, h: 4, color: 0x9aa7b5,
-        show_level: hmUI.show_level.ONLY_NORMAL
-      }))
-    }
+    this.low = this.row(18, 359, 4, 'low', 8, 26)
+    this.high = this.row(87, 359, 4, 'high', 8, 26)
     this.weatherImage = this.image(121, 360, 53, 22, 'weather_25.png')
     this.draw(this.distance, '--')
     this.draw(this.steps, '--')
-    this.paintTemperature(this.low, undefined)
-    this.paintTemperature(this.high, undefined)
+    this.draw(this.low, '--')
+    this.draw(this.high, '--')
     try {
       this.city = hmUI.createWidget(hmUI.widget.TEXT, {
         x: 46, y: 459, w: 100, h: 22, text: '--', text_size: 12,
@@ -85,17 +45,6 @@ WatchFace({
         unit_tc: ROOT + 'celsius.png', show_level: hmUI.show_level.ONLY_NORMAL
       })
     } catch (error) { this.report('temperature widget', error) }
-    try {
-      // Native binding uses the same current-temperature data source as the
-      // number widget. Its progress mapping must be calibrated on the device.
-      this.temperaturePointer = hmUI.createWidget(hmUI.widget.IMG_POINTER, {
-        src: ROOT + 'temperature_pointer.png',
-        center_x: 96, center_y: 448, x: 4, y: 57,
-        start_angle: -90, end_angle: 90,
-        type: hmUI.data_type.WEATHER_CURRENT, invalid_visible: false,
-        show_level: hmUI.show_level.ONLY_NORMAL
-      })
-    } catch (error) { this.report('temperature pointer', error) }
     this.refreshTime()
     this.refreshData()
     this.timerId = timer.createTimer(1000, 1000, () => {
@@ -114,29 +63,6 @@ WatchFace({
     const slots = []
     for (let i = 0; i < count; i++) slots.push(this.image(x + i * width, y, width, height, style + '_32.png'))
     return { slots, style, text: undefined }
-  },
-
-  temperatureLabel(x) {
-    return hmUI.createWidget(hmUI.widget.TEXT, {
-      x, y: 359, w: 33, h: 26, text: '--', text_size: 16,
-      color: 0x9aa7b5, align_h: hmUI.align.LEFT,
-      align_v: hmUI.align.CENTER_V, show_level: hmUI.show_level.ONLY_NORMAL
-    })
-  },
-
-  paintTemperature(widget, value) {
-    const valid = typeof value === 'number' && isFinite(value)
-    widget.setProperty(hmUI.prop.TEXT, valid ? value + '°' : '--')
-    widget.setProperty(hmUI.prop.COLOR, temperatureColor(value))
-  },
-
-  paintTemperatureRange(low, high) {
-    const valid = typeof low === 'number' && isFinite(low) &&
-      typeof high === 'number' && isFinite(high) && low <= high
-    for (let i = 0; i < this.temperatureRange.length; i++) {
-      const value = valid ? low + (high - low) * i / 30 : undefined
-      this.temperatureRange[i].setProperty(hmUI.prop.COLOR, temperatureColor(value))
-    }
   },
 
   draw(row, text) {
@@ -196,23 +122,15 @@ WatchFace({
       if (this.city) this.city.setProperty(hmUI.prop.TEXT, data.cityName || '--')
       const today = data.forecastData && data.forecastData.data && data.forecastData.data[0]
       if (!today) {
-        this.paintTemperature(this.low, undefined)
-        this.paintTemperature(this.high, undefined)
-        this.paintTemperatureRange(undefined, undefined)
+        this.draw(this.low, '--'); this.draw(this.high, '--')
         this.weatherImage.setProperty(hmUI.prop.SRC, ROOT + 'weather_25.png')
         return
       }
-      this.paintTemperature(this.low, today.low)
-      this.paintTemperature(this.high, today.high)
-      this.paintTemperatureRange(today.low, today.high)
+      this.draw(this.low, typeof today.low === 'number' && isFinite(today.low) ? today.low + '°' : '--')
+      this.draw(this.high, typeof today.high === 'number' && isFinite(today.high) ? today.high + '°' : '--')
       const index = typeof today.index === 'number' && today.index >= 0 && today.index <= 28 ? today.index : 25
       this.weatherImage.setProperty(hmUI.prop.SRC, ROOT + 'weather_' + index + '.png')
-    } catch (error) {
-      this.paintTemperature(this.low, undefined)
-      this.paintTemperature(this.high, undefined)
-      this.paintTemperatureRange(undefined, undefined)
-      this.report('weather', error)
-    }
+    } catch (error) { this.report('weather', error) }
   },
 
   build() {},
