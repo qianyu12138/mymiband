@@ -39,10 +39,6 @@ text(d,':',96,172,38,'#8b99a8')
 text(d,'距离',30,315,10,MUTED,True)
 text(d,'KM',51,315,9,ACCENT)
 text(d,'今日步数',129,315,10,MUTED,True)
-battery_box=(16,22.4,176,182.4)
-second_box=(60.5,215.5,131.5,286.5)
-arc(d,battery_box,202,338,'#25303b',5)
-arc(d,second_box,0,360,'#222e39',3)
 for i in range(12):
     angle=math.radians(i*30-90)
     line(d,(96+math.cos(angle)*31.5,251+math.sin(angle)*31.5,
@@ -89,6 +85,10 @@ for i,label in enumerate(weather):
 # Install cover uses the same generated assets with explicitly illustrative values.
 im=Image.open(OUT/'background.png').resize((192*S,490*S))
 d=ImageDraw.Draw(im)
+battery_box=(16,22.4,176,182.4)
+second_box=(60.5,215.5,131.5,286.5)
+arc(d,battery_box,202,338,'#25303b',5)
+arc(d,second_box,0,360,'#222e39',3)
 arc(d,battery_box,202,202+136*.78,ACCENT,5)
 arc(d,second_box,-90,-90+26*6,ACCENT,3)
 tile=Image.open(OUT/'weather_3.png')
