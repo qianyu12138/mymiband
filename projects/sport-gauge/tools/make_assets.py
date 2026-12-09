@@ -60,14 +60,19 @@ for value,x,y in [('−20',9,86),('0',39,28),('20',106,28),('40',146,86)]:
 save(im,'background.png')
 # Exact font is embedded as raster glyphs, no device or network font required.
 sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',13,7,18,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('low',16,8,26,'#62b9f3'),('high',16,8,26,'#ff9866'),('temp',34,17,40,INK)]
+# Rows start with a blank glyph. Native current temperature uses only digits and a minus.
+symbols = {
+    'time': ' ', 'second': ' ', 'battery': ' -', 'date': ' .', 'year': ' ',
+    'metric': ' .-', 'metric_small': ' -', 'low': ' .-°', 'high': ' .-°', 'temp': '-',
+}
 for name,size,w,h,color in sets:
-    for value in '0123456789.- °':
+    for value in '0123456789' + symbols[name]:
         im,d=canvas(w,h)
         if value!=' ':text(d,value,w/2,h/2+1,size,color)
         save(im,f'{name}_{ord(value)}.png')
 for i in range(7):
     im,d=canvas(36,22);text(d,['周一','周二','周三','周四','周五','周六','周日'][i],18,11,12,ACCENT,True);save(im,f'week_{i+1}.png')
-for name,label,w,h,size in [('degree','°',10,26,16),('celsius','°C',23,40,15),('invalid','--',36,40,28)]:
+for name,label,w,h,size in [('celsius','°C',23,40,15),('invalid','--',36,40,28)]:
     im,d=canvas(w,h);text(d,label,w/2,h/2+1,size,MUTED);save(im,name+'.png')
 im,d=canvas(54,32)
 text(d,'% 电量',27,16,10,MUTED,True)
