@@ -52,8 +52,10 @@ for i in range(13):
     a=math.pi+i/12*math.pi
     ra=48*132/156;rb=(43 if i%2==0 else 46)*132/156
     line(d,(cx+math.cos(a)*ra,cy+math.sin(a)*ra,cx+math.cos(a)*rb,cy+math.sin(a)*rb),'#8090a0',.85)
-for value,x,y in [('−20',9,86),('0',39,28),('20',106,28),('40',146,86)]:
-    text(d,value,30+x*132/156,379+y*132/156,8.5,MUTED)
+# Leave room beyond the 57 px pointer sweep for the full label at each tick.
+for value in (-20, 0, 20, 40):
+    angle=math.radians(180+(value+20)*3)
+    text(d,str(value).replace('-', '−'),cx+65*math.cos(angle),cy+65*math.sin(angle),10,MUTED)
 text(d,'% 电量',126,56,10,MUTED,True)
 save(im,'background.png')
 # Pointer image is transparent: rotate only the outer triangular marker,
