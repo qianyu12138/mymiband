@@ -40,12 +40,6 @@ text(d,'距离',30,315,10,MUTED,True)
 text(d,'KM',51,315,9,ACCENT)
 text(d,'今日步数',129,315,10,MUTED,True)
 text(d,'% 电量',117,56,10,MUTED,True)
-# Compact low/high range track. No fabricated current-position marker.
-for x in range(31):
-    a=x/30
-    cold=(98,185,243);warm=(255,152,102)
-    c=tuple(round(cold[i]*(1-a)+warm[i]*a) for i in range(3))
-    line(d,(52+x,371,52+x,374),c)
 colors=['#4099ff','#56b8ef','#72c8dd','#a7d1b6','#e3c174','#f89a54','#ff6949']
 cx,cy,r=96,379+81*132/156,58*132/156
 for i in range(30):
@@ -59,11 +53,11 @@ for value,x,y in [('−20',9,86),('0',39,28),('20',106,28),('40',146,86)]:
     text(d,value,30+x*132/156,379+y*132/156,8.5,MUTED)
 save(im,'background.png')
 # Exact font is embedded as raster glyphs, no device or network font required.
-sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',13,7,18,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('low',16,8,26,'#62b9f3'),('high',16,8,26,'#ff9866'),('temp',34,17,40,INK)]
+sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',13,7,18,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('temp',34,17,40,INK)]
 # Rows start with a blank glyph. Native current temperature uses only digits and a minus.
 symbols = {
     'time': ' ', 'second': ' ', 'battery': ' -', 'date': ' .', 'year': ' ',
-    'metric': ' .-', 'metric_small': ' -', 'low': ' .-°', 'high': ' .-°', 'temp': '-',
+    'metric': ' .-', 'metric_small': ' -', 'temp': '-',
 }
 for name,size,w,h,color in sets:
     for value in '0123456789' + symbols[name]:
@@ -107,12 +101,22 @@ for file,x,y in [('battery_arc_78.png',0,0),('second_ring_26.png',60,215),('weat
     tile=Image.open(OUT/file).resize((Image.open(OUT/file).width*S,Image.open(OUT/file).height*S))
     im.paste(tile,(x*S,y*S))
 d=ImageDraw.Draw(im)
+# Illustrative cover only; the installed face computes these colours in JS.
+def temperature_color(value):
+    stops=[(-20,0x4099ff),(-10,0x56b8ef),(0,0x72c8dd),(10,0xa7d1b6),(20,0xe3c174),(30,0xf89a54),(40,0xff6949)]
+    value=max(-20,min(40,value))
+    for (lo,a),(hi,b) in zip(stops,stops[1:]):
+        if value<=hi:
+            t=(value-lo)/(hi-lo)
+            return tuple(math.floor(((a>>s)&255)+(((b>>s)&255)-((a>>s)&255))*t+.5) for s in (16,8,0))
+for i in range(31):
+    d.rectangle((round((52+i)*S),371*S,round((53+i)*S)-1,375*S-1),fill=temperature_color(2+10*i/30))
 for value,x,y,size,color,cjk in [
     ('78',82,56,25,INK,False),('% 电量',126,56,10,MUTED,True),
     ('12.08',53,113,28,INK,False),('周二',117,111,12,ACCENT,True),('2026',160,113,13,MUTED,False),
     ('09',51,172,72,INK,False),('41',141,172,72,INK,False),('26',96,251,31,ACCENT,False),
     ('3.42',49,336,28,INK,False),('4860',138,336,24,INK,False),
-    ('2°',29,372,16,'#62b9f3',False),('12°',99,372,16,'#ff9866',False),
+    ('2°',29,372,16,temperature_color(2),False),('12°',99,372,16,temperature_color(12),False),
     ('8°C',96,437,34,INK,False),('北京',96,470,12,MUTED,True)]:
     text(d,value,x,y,size,color,cjk)
 save(im,'icon.png')
