@@ -16,7 +16,7 @@ function asset(file){assert(fs.existsSync(path.join(root,'assets/l66',file)), 'M
 const context={console:{log(){}}, __$$hmAppManager$$__:{currentApp:{current:{}}},
  DeviceRuntimeCore:{WatchFace(f){face=f;return f}},
  hmSensor:{id:new Proxy({}, {get:(_,key)=>key}),createSensor(id){return sensors[id]}},
- hmUI:{widget:{IMG:1,TEXT:2,TEXT_IMG:3,FILL_RECT:6,ARC:7},data_type:{WEATHER_CURRENT:11},prop:{SRC:'src',TEXT:'text',COLOR:'color',MORE:'more'},align:{LEFT:0,CENTER_H:1,CENTER_V:2},show_level:{ONLY_NORMAL:1},
+ hmUI:{widget:{IMG:1,TEXT:2,TEXT_IMG:3,IMG_POINTER:4,FILL_RECT:6,ARC:7},data_type:{WEATHER_CURRENT:11},prop:{SRC:'src',TEXT:'text',COLOR:'color',MORE:'more'},align:{LEFT:0,CENTER_H:1,CENTER_V:2},show_level:{ONLY_NORMAL:1},
  createWidget(type,config){if(config.src)asset(config.src);if(config.font_array)config.font_array.forEach(asset);const widget={type,config,setProperty(key,value){if(key==='src')asset(value);if(key==='more')this.config={...value};else this.config[key]=value}};widgets.push(widget);return widget}},
  timer:{createTimer(delay,period,fn){assert.equal(period,1000);tick=fn;return 0},stopTimer(id){assert.equal(id,0);stopped=true}}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'build/watchface/index.js'),'utf8'), context);
@@ -44,6 +44,12 @@ assert.equal(face.batteryText.text,'100');
 checkArc(batteryTrack,batteryFill,338,0xff7c43);
 checkArc(secondTrack,secondFill,264,0xff7c43);
 assert.equal(face.temperature.config.type,11);assert(!('text' in face.temperature.config));
+assert.equal(face.temperaturePointer.type,4);
+assert.equal(face.temperaturePointer.config.type,face.temperature.config.type);
+assert.equal(face.temperaturePointer.config.invalid_visible,false);
+assert.equal(face.temperaturePointer.config.start_angle,-90);
+assert.equal(face.temperaturePointer.config.end_angle,90);
+assert(!('angle' in face.temperaturePointer.config));
 sensors.TIME.second=0;sensors.TIME.minute=0;sensors.TIME.hour=0;sensors.TIME.day=1;sensors.TIME.month=1;sensors.TIME.year=2027;
 tick();assert.equal(face.hours.text,'00');assert.equal(face.minutes.text,'00');assert.equal(face.seconds.text,'00');assert.equal(face.dateText.text,'01.01');assert.equal(face.yearText.text,'2027');
 sensors.BATTERY.current=0;sensors.STEP.current=0;sensors.DISTANCE.current=0;forecast={cityName:'',forecastData:{data:[]}};

@@ -56,6 +56,12 @@ for value,x,y in [('−20',9,86),('0',39,28),('20',106,28),('40',146,86)]:
     text(d,value,30+x*132/156,379+y*132/156,8.5,MUTED)
 text(d,'% 电量',126,56,10,MUTED,True)
 save(im,'background.png')
+# Pointer image is transparent: rotate only the outer triangular marker,
+# without covering the temperature digits or coloured scale.
+im=Image.new('RGBA',(8*S,58*S),(0,0,0,0))
+d=ImageDraw.Draw(im)
+d.polygon([(4*S,0),(0,8*S),(8*S,8*S)],fill=INK)
+save(im,'temperature_pointer.png')
 # Exact font is embedded as raster glyphs, no device or network font required.
 sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',13,7,18,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('temp',34,17,40,INK)]
 # Rows start with a blank glyph. Native current temperature uses only digits and a minus.
