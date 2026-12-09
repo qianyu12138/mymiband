@@ -52,9 +52,9 @@ WatchFace({
     this.image(0, 0, 192, 490, 'background.png')
     this.updateBatteryArc = createDial(16, 22, 80, 5, 202, 338, 0x25303b)
     this.batteryText = this.row(58, 40, 3, 'battery', 13, 32)
-    this.dateText = this.row(18, 96, 5, 'date', 14, 34)
-    this.week = this.image(99, 100, 36, 22, 'week_1.png')
-    this.yearText = this.row(146, 104, 4, 'year', 7, 18)
+    this.dateText = this.row(18, 96, 5, 'date', [14, 14, 6, 14, 14], 34)
+    this.week = this.image(83, 105, 36, 22, 'week_1.png')
+    this.yearText = this.row(142, 106, 4, 'year', 8, 20)
     this.hours = this.row(17, 133, 2, 'time', 34, 78)
     this.minutes = this.row(107, 133, 2, 'time', 34, 78)
     this.updateSecondRing = createDial(60, 215, 36, 3, -90, 270, 0x222e39)
@@ -118,7 +118,11 @@ WatchFace({
 
   row(x, y, count, style, width, height) {
     const slots = []
-    for (let i = 0; i < count; i++) slots.push(this.image(x + i * width, y, width, height, style + '_32.png'))
+    for (let i = 0; i < count; i++) {
+      const cell = Array.isArray(width) ? width[i] : width
+      slots.push(this.image(x, y, cell, height, style + '_32.png'))
+      x += cell
+    }
     return { slots, style, text: undefined }
   },
 

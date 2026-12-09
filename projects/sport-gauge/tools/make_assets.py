@@ -65,7 +65,7 @@ d=ImageDraw.Draw(im)
 d.polygon([(4*S,0),(0,8*S),(8*S,8*S)],fill=INK)
 save(im,'temperature_pointer.png')
 # Exact font is embedded as raster glyphs, no device or network font required.
-sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',13,7,18,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('temp',34,17,40,INK)]
+sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',16,8,20,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('temp',34,17,40,INK)]
 # Rows start with a blank glyph. Native current temperature uses only digits and a minus.
 symbols = {
     'time': ' ', 'second': ' ', 'battery': ' -', 'date': ' .', 'year': ' ',
@@ -73,8 +73,9 @@ symbols = {
 }
 for name,size,w,h,color in sets:
     for value in '0123456789' + symbols[name]:
-        im,d=canvas(w,h)
-        if value!=' ':text(d,value,w/2,h/2+1,size,color)
+        cell=6 if name=='date' and value=='.' else w
+        im,d=canvas(cell,h)
+        if value!=' ':text(d,value,cell/2,h/2+1,size,color)
         save(im,f'{name}_{ord(value)}.png')
 for i in range(7):
     im,d=canvas(36,22);text(d,['周一','周二','周三','周四','周五','周六','周日'][i],18,11,12,ACCENT,True);save(im,f'week_{i+1}.png')
@@ -99,6 +100,14 @@ arc(d,battery_box,202,202+136*.78,ACCENT,5)
 arc(d,second_box,-90,-90+26*6,ACCENT,3)
 tile=Image.open(OUT/'weather_3.png')
 im.paste(tile.resize((tile.width*S,tile.height*S)),(121*S,360*S))
+# Compose the date row from the same glyphs as the device.
+for style,value,x,y in [('date','12.08',18,96),('year','2026',142,106)]:
+    for char in value:
+        tile=Image.open(OUT/f'{style}_{ord(char)}.png')
+        im.paste(tile.resize((tile.width*S,tile.height*S)),(x*S,y*S))
+        x+=tile.width
+week=Image.open(OUT/'week_2.png')
+im.paste(week.resize((week.width*S,week.height*S)),(83*S,105*S))
 # Illustrative cover only; the installed face computes these colours in JS.
 def temperature_color(value):
     stops=[(-20,0x4099ff),(-10,0x56b8ef),(0,0x72c8dd),(10,0xa7d1b6),(20,0xe3c174),(30,0xf89a54),(40,0xff6949)]
@@ -111,7 +120,6 @@ for i in range(31):
     d.rectangle((round((52+i)*S),371*S,round((53+i)*S)-1,375*S-1),fill=temperature_color(2+10*i/30))
 for value,x,y,size,color,cjk in [
     ('78',82,56,25,INK,False),
-    ('12.08',53,113,28,INK,False),('周二',117,111,12,ACCENT,True),('2026',160,113,13,MUTED,False),
     ('09',51,172,72,INK,False),('41',141,172,72,INK,False),('26',96,251,31,ACCENT,False),
     ('3.42',49,336,28,INK,False),('4860',138,336,24,INK,False),
     ('2°',29,372,16,temperature_color(2),False),('12°',99,372,16,temperature_color(12),False),
