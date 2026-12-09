@@ -92,12 +92,13 @@ WatchFace({
       })
     } catch (error) { this.report('temperature widget', error) }
     try {
-      // Native binding uses the same current-temperature data source as the
-      // number widget. Its progress mapping must be calibrated on the device.
+      // On the Band 7 NFC, -4°C appeared at the 0°C tick. One dial degree C
+      // spans 3 angular degrees. Preserve the sweep until a second reading is available.
+      const temperatureOffset = -4 * 3
       this.temperaturePointer = hmUI.createWidget(hmUI.widget.IMG_POINTER, {
         src: ROOT + 'temperature_pointer.png',
         center_x: 96, center_y: 448, x: 4, y: 57,
-        start_angle: -90, end_angle: 90,
+        start_angle: -90 + temperatureOffset, end_angle: 90 + temperatureOffset,
         type: hmUI.data_type.WEATHER_CURRENT, invalid_visible: false,
         show_level: hmUI.show_level.ONLY_NORMAL
       })

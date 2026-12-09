@@ -5,8 +5,8 @@
     "appName": "Sport Gauge",
     "appType": "watchface",
     "version": {
-      "code": 10,
-      "name": "1.0.9"
+      "code": 11,
+      "name": "1.0.10"
     },
     "icon": "images/icon.png",
     "vender": "zepp",

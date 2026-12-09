@@ -47,8 +47,12 @@ assert.equal(face.temperature.config.type,11);assert(!('text' in face.temperatur
 assert.equal(face.temperaturePointer.type,4);
 assert.equal(face.temperaturePointer.config.type,face.temperature.config.type);
 assert.equal(face.temperaturePointer.config.invalid_visible,false);
-assert.equal(face.temperaturePointer.config.start_angle,-90);
-assert.equal(face.temperaturePointer.config.end_angle,90);
+// Reuse the native progress seen on the user's band at -4°C (formerly the 0°C mark).
+const pointer = face.temperaturePointer.config;
+const observedProgress = (0 - (-20)) / 60;
+const calibratedAngle = pointer.start_angle + observedProgress * (pointer.end_angle - pointer.start_angle);
+assert.equal(calibratedAngle,-42); // -4°C on the printed semicircle (noon = 0°).
+assert.equal(pointer.end_angle - pointer.start_angle,180);
 assert(!('angle' in face.temperaturePointer.config));
 sensors.TIME.second=0;sensors.TIME.minute=0;sensors.TIME.hour=0;sensors.TIME.day=1;sensors.TIME.month=1;sensors.TIME.year=2027;
 tick();assert.equal(face.hours.text,'00');assert.equal(face.minutes.text,'00');assert.equal(face.seconds.text,'00');assert.equal(face.dateText.text,'01.01');assert.equal(face.yearText.text,'2027');
