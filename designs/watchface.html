@@ -1,0 +1,100 @@
+<div id="gauge-watch" class="viz-dotted-background">
+  <div class="gw-stage"><div class="gw-face" role="group" aria-label="运动仪表表盘：时间、电量、步数、距离与当前温度">
+    <svg class="gw-battery" viewBox="0 0 192 104" role="img" aria-label="电量78%"><path class="gw-track" d="M22 72 A80 80 0 0 1 170 72" pathLength="100"/><path class="gw-charge" d="M22 72 A80 80 0 0 1 170 72" pathLength="100"/></svg>
+    <div class="gw-power"><span>78</span><small>% 电量</small></div>
+    <div class="gw-date"><span class="gw-day">12.08</span><span class="gw-week">周二</span><span class="gw-year">2026</span></div>
+    <div class="gw-time"><span class="gw-hour">09</span><span class="gw-colon">:</span><span class="gw-minute">41</span></div>
+    <button class="gw-seconds" type="button" aria-label="暂停秒数预览" aria-pressed="false"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="gw-second-track" cx="30" cy="30" r="29"/><g class="gw-ticks"></g><circle class="gw-second-arc" cx="30" cy="30" r="29" pathLength="60"/></svg><span class="gw-second-value">26</span><small>秒</small></button>
+    <div class="gw-activity"><div><span class="gw-label">距离 <small>KM</small></span><span class="gw-distance">3.42</span></div><div><span class="gw-label">今日步数</span><span class="gw-steps">4860</span></div></div>
+    <div class="gw-weather"><div class="gw-weather-head"><span>晴 <span class="gw-sun" aria-hidden="true">☀</span></span></div><div class="gw-temp-dial" role="img" aria-label="当前温度8摄氏度，冷暖刻度负20至40摄氏度"><svg viewBox="0 0 156 110" aria-hidden="true"><g class="gw-temperature-segments"></g><g class="gw-temperature-ticks"></g><text x="9" y="86">−20</text><text x="39" y="28">0</text><text x="106" y="28">20</text><text x="146" y="86">40</text><g class="gw-temp-needle"><path d="M78 15 L74 24 L82 24 Z"/></g></svg><div class="gw-current"><span>8</span><small>°C</small></div><span class="gw-weather-label">当前温度</span></div><span class="gw-city">北京</span><div class="gw-extremes"><span aria-label="最低温度2摄氏度"><b>2°</b></span><span class="gw-range" aria-hidden="true"></span><span aria-label="最高温度12摄氏度"><b>12°</b></span></div></div>
+  </div></div>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600&display=swap');
+    #gauge-watch{width:100%;--gw-accent:#ff7c43;--gw-white:#eef1f4;--gw-muted:#9aa7b5}
+    #gauge-watch *{box-sizing:border-box}
+    #gauge-watch .gw-stage{display:flex;justify-content:center;padding:24px 0}
+    #gauge-watch .gw-face{position:relative;width:192px;height:490px;flex:none;border-radius:96px;overflow:hidden;background:#050709;color:var(--gw-white);font-family:Arial,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+    #gauge-watch .gw-battery{position:absolute;top:0;left:0;width:192px;height:104px;fill:none;stroke-width:5;stroke-linecap:round}
+    #gauge-watch .gw-track{stroke:#25303b}
+    #gauge-watch .gw-charge{stroke:var(--gw-accent);stroke-dasharray:78 100}
+    #gauge-watch .gw-power{position:absolute;top:41px;left:0;right:0;text-align:center;line-height:30px}
+    #gauge-watch .gw-power>span{font-family:Rajdhani,Arial,sans-serif;font-size:25px;font-weight:600}
+    #gauge-watch .gw-power>small{font-size:10px;color:var(--gw-muted);margin-left:4px}
+    #gauge-watch .gw-date{position:absolute;top:96px;left:18px;right:18px;display:flex;align-items:baseline;justify-content:space-between}
+    #gauge-watch .gw-day{font-family:Rajdhani,Arial,sans-serif;font-size:28px;font-weight:600;line-height:32px}
+    #gauge-watch .gw-week{font-size:12px;color:var(--gw-accent)}
+    #gauge-watch .gw-year{font-family:Rajdhani,Arial,sans-serif;font-size:13px;color:var(--gw-muted)}
+    #gauge-watch .gw-time{position:absolute;top:133px;left:17px;width:158px;height:78px;display:flex;align-items:center;justify-content:space-between;font-family:Rajdhani,Arial,sans-serif;font-weight:600;font-size:72px;line-height:78px;letter-spacing:-1px}
+    #gauge-watch .gw-colon{font-size:38px;color:#8b99a8}
+    #gauge-watch .gw-seconds{position:absolute;top:215px;left:60px;width:72px;height:72px;appearance:none;background:transparent;border:0;border-radius:50%;padding:0;color:var(--gw-accent);font-family:Rajdhani,Arial,sans-serif;touch-action:manipulation}
+    #gauge-watch .gw-seconds svg{position:absolute;inset:0;width:72px;height:72px;fill:none;overflow:visible}
+    #gauge-watch .gw-second-track{stroke:#222e39;stroke-width:1.5;stroke-dasharray:none}
+    #gauge-watch .gw-ticks{stroke:#687a8b;stroke-width:1}
+    #gauge-watch .gw-second-arc{stroke:var(--gw-accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:26 60;transform:rotate(-90deg);transform-origin:30px 30px}
+    #gauge-watch .gw-second-value{position:absolute;top:0;left:0;width:72px;height:72px;display:flex;align-items:center;justify-content:center;padding-top:2px;font-size:31px;font-weight:600;line-height:1}
+    #gauge-watch .gw-seconds small{display:none}
+    #gauge-watch .gw-seconds[aria-pressed=true]{color:var(--gw-muted)}
+    #gauge-watch .gw-activity{position:absolute;top:304px;left:15px;right:15px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #29343e;border-bottom:1px solid #29343e;padding:4px 0}
+    #gauge-watch .gw-activity>div{min-width:0;padding-left:4px}
+    #gauge-watch .gw-activity>div+div{border-left:1px solid #29343e;padding-left:12px}
+    #gauge-watch .gw-label{display:flex;align-items:center;gap:5px;font-size:10px;line-height:12px;color:var(--gw-muted)}
+    #gauge-watch .gw-label small{font-size:9px;color:var(--gw-accent)}
+    #gauge-watch .gw-distance,#gauge-watch .gw-steps{display:block;font-family:Rajdhani,Arial,sans-serif;font-size:28px;font-weight:600;line-height:26px}
+    #gauge-watch .gw-weather{position:absolute;top:360px;left:18px;right:18px;height:138px}
+    #gauge-watch .gw-weather-head{position:absolute;top:0;right:0;display:flex;align-items:center;font-size:12px;line-height:22px;color:var(--gw-accent)}
+    #gauge-watch .gw-weather-head>span+span{color:var(--gw-accent)}
+    #gauge-watch .gw-sun{font-size:21px;vertical-align:middle;margin-left:3px}
+    #gauge-watch .gw-temp-dial{position:absolute;top:19px;left:12px;width:132px;height:80px;--temp-color:#72c8dd}
+    #gauge-watch .gw-temp-dial>svg{display:block;width:132px;height:93px;overflow:visible}
+    #gauge-watch .gw-temp-dial text{fill:#9aa7b5;font-family:Rajdhani,Arial,sans-serif;font-size:10px;text-anchor:middle}
+    #gauge-watch .gw-temperature-ticks{stroke:#8090a0;stroke-width:1}
+    #gauge-watch .gw-temp-needle{transform-origin:78px 81px;transform:rotate(-6deg);fill:var(--temp-color)}
+    #gauge-watch .gw-current{position:absolute;top:38px;left:0;right:0;display:flex;justify-content:center;align-items:flex-start;font-family:Rajdhani,Arial,sans-serif;font-weight:600;color:var(--temp-color);line-height:42px}
+    #gauge-watch .gw-current>span{font-size:34px}
+    #gauge-watch .gw-current small{font-size:15px;line-height:25px;margin-top:4px;color:var(--temp-color)}
+    #gauge-watch .gw-extremes{position:absolute;top:0;left:0;display:grid;grid-template-columns:20px 1fr 24px;align-items:center;gap:4px;width:94px;--range-position:60%}
+    #gauge-watch .gw-extremes b{font-family:Rajdhani,Arial,sans-serif;font-size:18px;line-height:22px;font-weight:600}
+    #gauge-watch .gw-extremes>span:first-child{color:#62b9f3;text-align:left}
+    #gauge-watch .gw-extremes>span:last-child{color:#ff9866;text-align:right}
+    #gauge-watch .gw-range{height:4px;position:relative;border-radius:2px;background:linear-gradient(90deg,#62b9f3,#a8ccc2 48%,#ff9866)}
+    #gauge-watch .gw-range:after{content:'';position:absolute;top:-3px;left:var(--range-position);width:2px;height:10px;background:#f2f5f8;transform:translateX(-1px)}
+    #gauge-watch .gw-city{position:absolute;top:99px;left:0;right:0;text-align:center;font-size:12px;line-height:22px;color:var(--gw-muted)}
+    #gauge-watch .gw-weather-label{display:none}
+  </style>
+  <script>
+    (()=>{
+      const root=document.getElementById('gauge-watch');const q=s=>root.querySelector(s);
+      const state={accent:'#ff7c43',battery:78,distance:3.42,steps:4860,temperature:8,live:false};
+      let running=true,elapsed=0;
+      q('.gw-ticks').innerHTML=Array.from({length:12},(_,i)=>'<line x1="30" y1="3" x2="30" y2="6" transform="rotate('+i*30+' 30 30)"/>').join('');
+      const tempColors=['#4099ff','#56b8ef','#72c8dd','#a7d1b6','#e3c174','#f89a54','#ff6949'];
+      const point=(a,r)=>[78+Math.cos(a)*r,81+Math.sin(a)*r];
+      q('.gw-temperature-segments').innerHTML=Array.from({length:30},(_,i)=>{
+        const a=Math.PI+i/30*Math.PI+.012,b=Math.PI+(i+1)/30*Math.PI-.012;
+        const p=point(a,58),e=point(b,58);
+        return '<path d="M'+p.join(' ')+' A58 58 0 0 1 '+e.join(' ')+'" fill="none" stroke="'+tempColors[Math.min(6,Math.floor(i/30*7))]+'" stroke-width="5"/>';
+      }).join('');
+      q('.gw-temperature-ticks').innerHTML=Array.from({length:13},(_,i)=>{
+        const a=Math.PI+i/12*Math.PI,p=point(a,48),e=point(a,i%2===0?43:46);
+        return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+e[0]+'" y2="'+e[1]+'"/>';
+      }).join('');
+      function draw(){
+        root.style.setProperty('--gw-accent',state.accent);
+        q('.gw-power>span').textContent=state.battery;q('.gw-charge').style.strokeDasharray=state.battery+' 100';q('.gw-battery').setAttribute('aria-label','电量 '+state.battery+'%');
+        q('.gw-distance').textContent=Number(state.distance).toFixed(2);q('.gw-steps').textContent=state.steps;q('.gw-steps').style.fontSize=state.steps>=10000?'24px':'28px';
+        q('.gw-current>span').textContent=state.temperature;
+        const temperatureRatio=Math.max(0,Math.min(1,(state.temperature+20)/60));
+        q('.gw-temp-needle').style.transform='rotate('+(-90+180*temperatureRatio)+'deg)';
+        q('.gw-temp-dial').style.setProperty('--temp-color',tempColors[Math.min(6,Math.floor(temperatureRatio*7))]);
+        q('.gw-temp-dial').setAttribute('aria-label','当前温度'+state.temperature+'摄氏度，冷暖刻度负20至40摄氏度');
+        q('.gw-extremes').style.setProperty('--range-position',(Math.max(0,Math.min(1,(state.temperature-2)/(12-2)))*100)+'%');
+        const date=state.live?new Date():new Date(2026,11,8,9,41,26+elapsed);const pad=n=>String(n).padStart(2,'0');
+        q('.gw-hour').textContent=pad(date.getHours());q('.gw-minute').textContent=pad(date.getMinutes());q('.gw-second-value').textContent=pad(date.getSeconds());q('.gw-second-arc').style.strokeDasharray=date.getSeconds()+' 60';
+        q('.gw-day').textContent=pad(date.getMonth()+1)+'.'+pad(date.getDate());q('.gw-year').textContent=date.getFullYear();q('.gw-week').textContent=['周日','周一','周二','周三','周四','周五','周六'][date.getDay()];
+      }
+      q('.gw-seconds').addEventListener('click',()=>{running=!running;q('.gw-seconds').setAttribute('aria-pressed',String(!running));q('.gw-seconds').setAttribute('aria-label',running?'暂停秒数预览':'继续秒数预览');q('.gw-seconds small').textContent=running?'秒':'暂停'});
+      draw();setInterval(()=>{if(running){elapsed++;draw()}},1000);
+      if(globalThis.Tweak){const t=new Tweak({container:root,onChange:draw});t.addColorPicker(state,'accent',{label:'仪表高亮色'});t.addSlider(state,'battery',{label:'电量',min:0,max:100,step:1,unit:'%'});t.addSlider(state,'distance',{label:'距离',min:0,max:99.99,step:.01,unit:'km'});t.addSlider(state,'steps',{label:'步数',min:0,max:99999,step:1});t.addSlider(state,'temperature',{label:'当前温度',min:-30,max:50,step:1,unit:'°C'});t.addToggle(state,'live',{label:'使用当前时间'})}
+    })();
+  </script>
+</div>

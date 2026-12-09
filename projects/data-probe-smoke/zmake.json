@@ -1,0 +1,6 @@
+{
+  "zeus_target": "l66",
+  "encode_mode": "dialog",
+  "esbuild": false,
+  "with_zeus_compat": false
+}
