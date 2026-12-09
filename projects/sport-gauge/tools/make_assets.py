@@ -39,7 +39,14 @@ text(d,':',96,172,38,'#8b99a8')
 text(d,'距离',30,315,10,MUTED,True)
 text(d,'KM',51,315,9,ACCENT)
 text(d,'今日步数',129,315,10,MUTED,True)
-text(d,'% 电量',117,56,10,MUTED,True)
+battery_box=(16,22.4,176,182.4)
+second_box=(60.5,215.5,131.5,286.5)
+arc(d,battery_box,202,338,'#25303b',5)
+arc(d,second_box,0,360,'#222e39',3)
+for i in range(12):
+    angle=math.radians(i*30-90)
+    line(d,(96+math.cos(angle)*31.5,251+math.sin(angle)*31.5,
+            96+math.cos(angle)*28.8,251+math.sin(angle)*28.8),'#687a8b',1.2)
 colors=['#4099ff','#56b8ef','#72c8dd','#a7d1b6','#e3c174','#f89a54','#ff6949']
 cx,cy,r=96,379+81*132/156,58*132/156
 for i in range(30):
@@ -71,21 +78,6 @@ for name,label,w,h,size in [('celsius','°C',23,40,15),('invalid','--',36,40,28)
 im,d=canvas(54,32)
 text(d,'% 电量',27,16,10,MUTED,True)
 save(im,'battery_label.png')
-# Pre-render tiny dials to avoid native arc angle differences.
-for value in range(101):
-    im,d=canvas(192,82)
-    box=(16,22.4,176,182.4)
-    arc(d,box,202.36,337.64,'#25303b',5)
-    if value:arc(d,box,202.36,202.36+135.28*value/100,ACCENT,5)
-    save(im,f'battery_arc_{value}.png')
-for sec in range(60):
-    im,d=canvas(72,72)
-    arc(d,(1.2,1.2,70.8,70.8),0,360,'#222e39',1.8)
-    for i in range(12):
-        a=math.radians(i*30-90)
-        line(d,(36+math.cos(a)*32.4,36+math.sin(a)*32.4,36+math.cos(a)*28.8,36+math.sin(a)*28.8),'#687a8b',1.2)
-    if sec:arc(d,(1.2,1.2,70.8,70.8),-90,-90+sec*6,ACCENT,3)
-    save(im,f'second_ring_{sec}.png')
 weather=['多云','阵雨','阵雪','晴','阴','小雨','小雪','中雨','中雪','大雪','大雨','沙尘暴','雨夹雪','雾','霾','雷阵雨','暴雪','浮尘','特大暴雨','雨夹冰雹','雷雨冰雹','大暴雨','扬沙','强沙尘暴','暴雨','--','夜间多云','夜间阵雨','夜晴']
 for i,label in enumerate(weather):
     im,d=canvas(53,22);text(d,label,16,11,9,ACCENT,True)
@@ -97,10 +89,10 @@ for i,label in enumerate(weather):
 # Install cover uses the same generated assets with explicitly illustrative values.
 im=Image.open(OUT/'background.png').resize((192*S,490*S))
 d=ImageDraw.Draw(im)
-for file,x,y in [('battery_arc_78.png',0,0),('second_ring_26.png',60,215),('weather_3.png',121,360)]:
-    tile=Image.open(OUT/file).resize((Image.open(OUT/file).width*S,Image.open(OUT/file).height*S))
-    im.paste(tile,(x*S,y*S))
-d=ImageDraw.Draw(im)
+arc(d,battery_box,202,202+136*.78,ACCENT,5)
+arc(d,second_box,-90,-90+26*6,ACCENT,3)
+tile=Image.open(OUT/'weather_3.png')
+im.paste(tile.resize((tile.width*S,tile.height*S)),(121*S,360*S))
 # Illustrative cover only; the installed face computes these colours in JS.
 def temperature_color(value):
     stops=[(-20,0x4099ff),(-10,0x56b8ef),(0,0x72c8dd),(10,0xa7d1b6),(20,0xe3c174),(30,0xf89a54),(40,0xff6949)]

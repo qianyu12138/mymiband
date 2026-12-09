@@ -33,7 +33,10 @@ WatchFace({
     this.ticks = 0
     this.timerId = undefined
     this.image(0, 0, 192, 490, 'background.png')
-    this.batteryArc = this.image(0, 0, 192, 82, 'battery_arc_0.png')
+    this.batteryArc = hmUI.createWidget(hmUI.widget.ARC_PROGRESS, {
+      center_x: 96, center_y: 102, radius: 78, start_angle: 202, end_angle: 338,
+      line_width: 5, color: 0xff7c43, level: 0, show_level: hmUI.show_level.ONLY_NORMAL
+    })
     this.image(99, 40, 54, 32, 'battery_label.png')
     this.batteryText = this.row(58, 40, 3, 'battery', 13, 32)
     this.dateText = this.row(18, 96, 5, 'date', 14, 34)
@@ -41,7 +44,10 @@ WatchFace({
     this.yearText = this.row(146, 104, 4, 'year', 7, 18)
     this.hours = this.row(17, 133, 2, 'time', 34, 78)
     this.minutes = this.row(107, 133, 2, 'time', 34, 78)
-    this.secondRing = this.image(60, 215, 72, 72, 'second_ring_0.png')
+    this.secondRing = hmUI.createWidget(hmUI.widget.ARC_PROGRESS, {
+      center_x: 96, center_y: 251, radius: 34, start_angle: -90, end_angle: 270,
+      line_width: 3, color: 0xff7c43, level: 0, show_level: hmUI.show_level.ONLY_NORMAL
+    })
     this.seconds = this.row(80, 232, 2, 'second', 16, 38)
     this.distance = this.row(19, 320, 5, 'metric', 14, 32)
     this.steps = this.row(108, 320, 5, 'metric_small', 12, 32)
@@ -146,7 +152,10 @@ WatchFace({
       this.draw(this.hours, pad(time.hour))
       this.draw(this.minutes, pad(time.minute))
       this.draw(this.seconds, pad(time.second))
-      this.secondRing.setProperty(hmUI.prop.SRC, ROOT + 'second_ring_' + time.second + '.png')
+      this.secondRing.setProperty(hmUI.prop.MORE, {
+        end_angle: time.second ? -90 + time.second * 6 : 270,
+        level: time.second ? 100 : 0
+      })
       this.draw(this.dateText, pad(time.month) + '.' + pad(time.day))
       this.draw(this.yearText, time.year)
       this.week.setProperty(hmUI.prop.SRC, ROOT + 'week_' + time.week + '.png')
@@ -157,7 +166,7 @@ WatchFace({
     try {
       const value = this.sensor('BATTERY').current
       if (typeof value === 'number' && isFinite(value)) {
-        this.batteryArc.setProperty(hmUI.prop.SRC, ROOT + 'battery_arc_' + Math.max(0, Math.min(100, Math.round(value))) + '.png')
+        this.batteryArc.setProperty(hmUI.prop.MORE, { level: Math.max(0, Math.min(100, Math.round(value))) })
         this.draw(this.batteryText, ('   ' + Math.round(value)).slice(-3))
       }
     } catch (error) { this.report('battery', error) }
