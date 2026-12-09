@@ -51,7 +51,6 @@ WatchFace({
     this.timerId = undefined
     this.image(0, 0, 192, 490, 'background.png')
     this.updateBatteryArc = createDial(16, 22, 80, 5, 202, 338, 0x25303b)
-    this.image(99, 40, 54, 32, 'battery_label.png')
     this.batteryText = this.row(58, 40, 3, 'battery', 13, 32)
     this.dateText = this.row(18, 96, 5, 'date', 14, 34)
     this.week = this.image(99, 100, 36, 22, 'week_1.png')

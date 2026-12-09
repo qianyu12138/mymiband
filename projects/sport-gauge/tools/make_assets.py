@@ -54,6 +54,7 @@ for i in range(13):
     line(d,(cx+math.cos(a)*ra,cy+math.sin(a)*ra,cx+math.cos(a)*rb,cy+math.sin(a)*rb),'#8090a0',.85)
 for value,x,y in [('−20',9,86),('0',39,28),('20',106,28),('40',146,86)]:
     text(d,value,30+x*132/156,379+y*132/156,8.5,MUTED)
+text(d,'% 电量',126,56,10,MUTED,True)
 save(im,'background.png')
 # Exact font is embedded as raster glyphs, no device or network font required.
 sets=[('time',72,34,78,INK),('second',31,16,38,ACCENT),('battery',25,13,32,INK),('date',28,14,34,INK),('year',13,7,18,MUTED),('metric',28,14,32,INK),('metric_small',24,12,32,INK),('temp',34,17,40,INK)]
@@ -71,9 +72,6 @@ for i in range(7):
     im,d=canvas(36,22);text(d,['周一','周二','周三','周四','周五','周六','周日'][i],18,11,12,ACCENT,True);save(im,f'week_{i+1}.png')
 for name,label,w,h,size in [('celsius','°C',23,40,15),('invalid','--',36,40,28)]:
     im,d=canvas(w,h);text(d,label,w/2,h/2+1,size,MUTED);save(im,name+'.png')
-im,d=canvas(54,32)
-text(d,'% 电量',27,16,10,MUTED,True)
-save(im,'battery_label.png')
 weather=['多云','阵雨','阵雪','晴','阴','小雨','小雪','中雨','中雪','大雪','大雨','沙尘暴','雨夹雪','雾','霾','雷阵雨','暴雪','浮尘','特大暴雨','雨夹冰雹','雷雨冰雹','大暴雨','扬沙','强沙尘暴','暴雨','--','夜间多云','夜间阵雨','夜晴']
 for i,label in enumerate(weather):
     im,d=canvas(53,22);text(d,label,16,11,9,ACCENT,True)
@@ -104,7 +102,7 @@ def temperature_color(value):
 for i in range(31):
     d.rectangle((round((52+i)*S),371*S,round((53+i)*S)-1,375*S-1),fill=temperature_color(2+10*i/30))
 for value,x,y,size,color,cjk in [
-    ('78',82,56,25,INK,False),('% 电量',126,56,10,MUTED,True),
+    ('78',82,56,25,INK,False),
     ('12.08',53,113,28,INK,False),('周二',117,111,12,ACCENT,True),('2026',160,113,13,MUTED,False),
     ('09',51,172,72,INK,False),('41',141,172,72,INK,False),('26',96,251,31,ACCENT,False),
     ('3.42',49,336,28,INK,False),('4860',138,336,24,INK,False),
